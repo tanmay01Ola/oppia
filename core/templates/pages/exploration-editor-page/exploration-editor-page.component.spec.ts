@@ -565,7 +565,7 @@ describe('Exploration editor page component', () => {
     it('should keep the preview available if improvements fail to load', fakeAsync(() => {
       flushMicrotasks();
       spyOn(as, 'addWarning');
-      eis.initAsync.and.returnValue(
+      eis.initAsync.and.callFake(() =>
         Promise.reject(new Error('Improvements unavailable.'))
       );
       spyOn(component, 'getActiveTabName').and.returnValue('preview');
@@ -588,7 +588,7 @@ describe('Exploration editor page component', () => {
 
     it('should leave the improvements tab disabled when its check fails', fakeAsync(() => {
       flushMicrotasks();
-      spyOn(eis, 'isImprovementsTabEnabledAsync').and.returnValue(
+      spyOn(eis, 'isImprovementsTabEnabledAsync').and.callFake(() =>
         Promise.reject(new Error('Improvements unavailable.'))
       );
 
